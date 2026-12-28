@@ -1,0 +1,5 @@
+x^3 - 3*x - 1 conductor 648 2-type [3, 3] v19(j) 0
+x^3 - 48*x^2 + 549*x - 321 conductor 455544 2-type [3, 3] v19(j) -2
+x^3 + 33744*x^2 + 271320741*x + 111524685567 conductor 320247432 2-type [3, 3] v19(j) -2
+1225 good primes checked, untwisted mismatches 415, corrected mismatches 0
+PASS

@@ -1,0 +1,4 @@
+PASS: common connected and split signed unital examples at n=h, vertical poles at n=h-1, no pole at n=h+1
+PASS: r=2, n=1, H=2, two independent real pivots, same residual real value and unequal f residues
+PASS: dropping 2 t_x incurs the nonzero error -2
+PASS: all 16 S3 trace profiles, 14a1 half-lattice and 2-isogeny, 15a1 nonsaturated real image

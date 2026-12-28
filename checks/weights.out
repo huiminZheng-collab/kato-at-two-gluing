@@ -1,0 +1,4 @@
+ordinary samples n=2..100; twist tests a=1..14; translated mock pole has v=-a
+coefficient equalizer mod 2^a for a=1..8; kernel over each finite quotient has size two
+characteristic-two balanced alternating perfect pairing: trace-adjoint identity can fail
+PASS
