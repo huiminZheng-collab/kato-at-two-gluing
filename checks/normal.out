@@ -1,0 +1,4 @@
+unit rows, basis 1,c,h,ch and 1,z,z^2,z^3 [[0, 0, 0, 0], [0, 3, -9, 3], [0, -3, 3, -3], [0, -3, -3, -3]]
+log2 quotient cardinalities modulo 2^k [16, 28, 38, 46, 54, 62]
+split version [16, 26, 34, 42, 50, 58]
+PASS

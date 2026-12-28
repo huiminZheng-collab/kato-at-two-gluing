@@ -1,0 +1,9 @@
+D*r^2 and 4*x^3-27 (Fraction(413272, 1), Fraction(-539074, 1), Fraction(-120997, 1), Fraction(315761, 2)) (Fraction(413272, 1), Fraction(-539074, 1), Fraction(-120997, 1), Fraction(315761, 2))
+psi3 nonzero (Fraction(137533131, 8), Fraction(-22458786, 1), Fraction(-5035245, 1), Fraction(13155987, 2))
+cardinalities [36, 117, 192] gcd 3
+PASS
+D, orders, gcd 2 [24, 30, 36, 49] 1
+D, orders, gcd -2 [24, 30, 28, 49] 1
+D, orders, gcd 26 [24, 30, 28, 27] 1
+D, orders, gcd -26 [24, 30, 36, 27] 3
+PASS all point tests

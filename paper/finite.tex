@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,geometry,xcolor,hyperref,fancyhdr}
+\geometry{a4paper,margin=26mm,headheight=14pt}
+\definecolor{ink}{HTML}{17445F}
+\hypersetup{pdfstartview={},pdfpagemode=UseNone,colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Two integral relations for a supersingular tower at two},pdfauthor={}}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{ink}{Two integral relations at two}}\fancyhead[R]{\small\textcolor{ink}{Finite layers / v1}}\fancyfoot[C]{\thepage}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Two integral relations for a\\supersingular tower at two\par}
+\vspace{5pt}
+{\small Anonymous \quad Version 1 \quad 28 December 2026}
+\end{center}
+\begin{abstract}
+For \(E:y^2+y=x^3-7\), we give a cyclic presentation of the classical \(2\)-primary Selmer dual over each full dyadic cyclotomic layer, with real quadratic extensions at good primes of odd reduction order. A modular element and the transfer of its predecessor generate the zeroth Fitting ideal. We use Kato's rational interpolation theorem and the local trace recursion to obtain a single integral unit comparison. At dyadic conductor \(32\) with \(\sqrt{13}\) adjoined, separating the two terms in one relation changes the index by \(16\) while preserving every character ideal. We compute the growth of the elementary divisors. In the two towers with no extra field or with \(\mathbf Q(\sqrt{13})\), explicit points exhaust the ranks, giving the \(2\)-primary Tate--Shafarevich groups.
+\end{abstract}
+\section{1. The statement}\label{the-statement}
+
+At the prime two, character values can lose information about the lattice even when one retains every character. We keep complex conjugation and the quadratic Galois actions in the same group ring. The example in §8 detects the loss already modulo four. Sections 2--4 construct the relations from local points. Sections 5--7 identify them with modular elements without assuming an integral main conjecture. Sections 9 and 10 treat the consequences for growth and ranks.
+
+Take \(E:y^2+y=x^3-7\) of conductor 27. Let \(J\) be any finite set of distinct good primes \(q\equiv1\bmod4\) with \(\#E(\mathbf F_q)\) odd, possibly empty. Write \[
+ Q=\prod_{q\in J}q,\quad
+ K_n=\mathbf Q(\mu_{2^{n+2}},\sqrt q:q\in J),\quad
+ G_n=\langle v\rangle\times\langle c\rangle\times H,\quad
+ A_n=\mathbf Z_2[G_n].
+\] Here \(n\ge0\), \(G_n=\operatorname{Gal}(K_n/\mathbf Q)\), \(H=\operatorname{Gal}(\mathbf Q(\sqrt q:q\in J)/\mathbf Q)\), and \(v,c\) act as \(5,-1\) on dyadic roots and trivially on the odd field. Write \(\pi\) for projection down one layer and \({\cal T}\) for additive transfer up one layer, summing all lifts. Use the inverse of the natural Galois action on cohomology, equivalently the coefficient convention for Shapiro. The ideal below is invariant under inversion as well. Let \(X_n=\operatorname{Sel}_{2^\infty}(E/K_n)^\vee\), the dual of the classical Selmer group with local Kummer conditions, and \(I_n=\operatorname{Fitt}_{A_n,0}X_n\).
+
+For \(x\) of denominator prime to 27 put \(p(x)=\{\infty,x\}\) on \(X_0(27)\), \(h(x)=(3-T_2)p(x)/3\), and let \(\lambda(x)\) be its first coordinate in a permutation basis \(b,Cb\) of absolute homology at 2, where \(C\) denotes real conjugation. Take \(b\) rational and integral at 2. Define \[
+     \theta_n=\sum_{a\in(\mathbf Z/m_n)^\times}\lambda(a/m_n)[a]_{G_n},
+                 \qquad m_n=2^{n+2}Q.
+\] Here \([a]_{G_n}\) is induced by raising roots of unity to the power \(a\). A common change of permutation basis multiplies the elements by a single unit of \(\mathbf Z_2[c]\), by \(\lambda(-x)\) being the second coordinate. The odd primes and \(c\) are retained even in the transfer.
+
+\textbf{Theorem 1 (integral presentation).} For every such \(J\) we have \[
+   X_n\simeq A_n/I_n,\qquad I_0=A_0,\qquad
+   I_n=(\theta_n,{\cal T}\theta_{n-1})\quad(n\ge1).                     \tag{1}
+\] The specified modulus and the use of both periods in one basis matter. No equality between a bare complex value and a determinant coordinate is asserted. The proof identifies the two columns via a single integral unit of an infinite group ring and a Frobenius translation of period at most two. Separate characterwise unit tests would not suffice.
+
+For \(J=\{13\}, n=3\), write \(h\) for the nonidentity odd group element. With the explicit choice in §8, the ideal equals \[
+                  I_3=(B,\ (1+v)(1+v^4))                              \tag{2}
+\] where the rows below are coefficients of \(1,c,h,ch\) and the columns are \(1,v,\ldots,v^7\). \[
+ B=\begin{pmatrix}
+ -3&0&3&6&6&3&0&-3\\
+ -3&12&-9&6&6&-9&12&-3\\
+ -3&-9&3&-3&-3&3&-9&-3\\
+ 6&-6&0&-12&-12&0&-6&6
+ \end{pmatrix}.
+\] The ideal needs two generators. As a \(\mathbf Z_2\)-module the dual is \[
+       \mathbf Z_2^8\ \oplus\ (\mathbf Z/2)^4\oplus(\mathbf Z/4)^2
+          \oplus(\mathbf Z/8)^2 .                                     \tag{3}
+\] Here the dyadic conductor is \(32\) and the full modulus is \(416\). Equation (16) gives a shorter mixed relation.
+
+\section{2. The primitive global and local lines}\label{the-primitive-global-and-local-lines}
+
+We give the details behind the presentation to fix which Selmer group is computed. Write \(T=T_2E,\ M=E[2],\ W=E[2^\infty]\), and include \(2,3,J,\infty\) in \(S\), with no additional primes. Denote unrestricted global groups at this support by \(H^i_g\). The group \(E(\mathbf F_2)\) has order 3, so \(a_2=0\). The two-torsion cubic field is \(F=\mathbf Q(t),\ t^3=2\) with root \(x=3t/2\). The polynomial of \(t\) is Eisenstein at 2, and at 3 after translation, so the discriminant is \(-108\). The Minkowski bound is less than 3 and the unique prime of norm 2 is principal. The class number is one. There are no invariants of \(M\) globally, at 2, at 3 (\(2\) is not a cube modulo \(9\)), or at the odd labels. They remain zero over the indicated 2-extensions by the fixed-vector property of 2-groups. The same holds for invariants of \(W\). At infinity \(T\) is a permutation pair, since the real locus is connected, so its higher cohomology and all Tate terms vanish.
+
+The permutation module on the three roots splits into \(M\) and the constants. By Shapiro and Kummer the classes in \(H^1(\mathbf Q,M)\) unramified on all odd inertia groups lie in the norm kernel on squareclasses of \(F\) with even odd-prime valuations. The norm forces even valuation at the unique dyadic prime too. Class number one and the unit theorem leave at most one nonzero class, represented by \(\alpha=t-1\), of norm 1. This class is nonsquare at 2 because of the linear term modulo \(t^2\). In applying Shapiro on inertia one restricts to each root stabilizer, so even valuations follow also at the ramified prime 3. Conversely an odd-place unit acquires its square root over the maximal unramified extension at that place.
+
+The local groups in degree one for \(M\) at \(3,J\) vanish by local duality and Euler characteristic. Hence the residual global group is the line spanned by \(\alpha\), and the strict residual kernel is zero by localization at 2. Finite Poitou--Tate duality now gives \(H_g^2(M)=0\) over \(\mathbf Q\), since the finite local degree-two terms vanish and the real Tate terms are zero. Higher restriction to the real place gives zero as well. The residual dyadic complex has dimension two in degree one alone by the same local calculation.
+
+Put \(\Lambda=\mathbf Z_2[\langle c\rangle\times H][[v-1]]\). Use the tautological coefficient action with \(g\) multiplying by its group image on the left. Over \(\Lambda\) and all \(A_n\) the global complex has a free model with just a rank-one term in degree one. The semilocal complex at 2 has just a rank-two term there. Here is a cochain justification for nonflat specializations. At every finite local Artin precision continuous cochains are flat, by finite partitions, and hence free. Lift complements to cycles and representatives of cohomology from residual bases, taking actual differentials of the former as boundary bases. Flatness and nilpotence give bases, and the pairs form a contractible subcomplex. The surviving quotient here has only the indicated free term. A surviving degree-one representative can be made a cycle by subtracting the unique vector in the lifted degree-one complement with the same differential. Indeed, in degree two the kernel is the lifted boundary summand, as the differential is injective on the lifted complement. Choose compatible lifts through the precisions and pass to the limit with the paired contractions. This yields the same model on quotient changes. Alternatively the corresponding assertions follow by successive small extensions of the coefficient rings, since residual cohomology is concentrated in one degree. Shapiro identifies quotient maps with corestriction. Write \(z_n^0\) for the projections of one global basis, \(b_n\) for their localizations in \(H_n=\bigoplus_{w\mid2}H^1(K_{n,w},T)\). The \(b_n\) are primitive since \(\alpha\) is locally nonzero.
+
+The discrete strict Selmer kernel is zero. Indeed a nonzero element of order 2 in the kernel subgroup can be chosen invariant under \(G_n\). It lifts uniquely to residual cohomology and descends by inflation-restriction, since \(W\) and \(M\) have no invariants upstairs. Its restriction at 2 is zero by the same argument. This contradicts the residual calculation. At odd primes the discrete point condition is zero, and outside \(S\) the unramified discrete group is zero by surjectivity of Frobenius minus one on \(W\). Equivalently the vanishing follows by duality from the above \(H_g^2\). Local Kummer orthogonality and the Poitou--Tate sequence therefore give \[
+ X_n\simeq H_n/(A_n b_n+L_n),\qquad
+ L_n=\bigoplus_{w\mid2} E(K_{n,w})^{\wedge}_2\subset H_n.               \tag{4}
+\] For clarity, the full local compact degree-one sum maps to the dual global discrete group with cokernel the strict dual. Quotient by the annihilator of the local point conditions, the full compact groups at odd places and \(L_n\) at 2. Exactness gives (4).
+
+At the base \(\mathbf Q_2\), the Kummer line differs modulo 2 from the global line. The point of abscissa \(1/4\) has \((2y+1)^2=-431/16\), a square, and formal parameter of valuation one. A half would be formal because the residue group has odd order, but doubling sends \(2\mathbf Z_2\) into \(4\mathbf Z_2\). Thus its Kummer class is nonzero. Under the cubic squareclass map it is \(1-6t\) after multiplication by 4, by the standard functions \(x-\theta\) at the roots of the two-division cubic. This is 1 modulo \(t^2\), unlike \(\alpha\) times any square unit. Hence pairing the base global generator with a generator of the base completed point group gives a unit by local duality.
+
+\section{3. A compatible row from the actual Kummer lattice}\label{a-compatible-row-from-the-actual-kummer-lattice}
+
+Let \(\langle\ ,\ \rangle_n\) denote the sum of the local cup products using the Weil pairing and local invariants. In this section \(g\) acting on a class or point means its natural action. Set \[
+  {\cal B}_n(z,P)=\sum_{g\in G_n}\langle g^{-1}z,P\rangle_n[g].
+\] For the coefficient action this is linear in \(P\) and linear with involution \(\#:[g]\mapsto[g^{-1}]\) in \(z\). It projects under \(\pi\) to the pairing of both corestrictions, by the projection formula. Restricting the second entry from one level lower gives transfer of the pairing with the corestriction of the first. The row \({\cal B}_n(b_n,-)\) is unimodular by augmentation and integral local duality. It kills \(b_n\) by global reciprocity, since outside 2 the other cup products of these integral global classes are zero. At good odd primes outside the support both classes are unramified, at \(3,J\) the complexes vanish, and at infinity the real term vanishes. To see surjectivity explicitly, augmentation pairs the two corestrictions. Corestriction on the ambient local cohomology is onto by §2, so one obtains a unit pairing at the base. The row is therefore onto over the local ring \(A_n\). Its kernel is free of rank one and contains the primitive \(b_n\), which generates by Nakayama's lemma. Thus its kernel is exactly \(A_n b_n\), a primitive summand. This proves \[
+                   I_n={\cal B}_n(b_n,L_n).                            \tag{5}
+\] The row here agrees with an alternating determinant against \(b_n\) up to one group-ring unit, even when \(L_n\) is not free.
+
+\section{4. Local points and an exact two-step recursion}\label{local-points-and-an-exact-two-step-recursion}
+
+Fix one dyadic place throughout. Its field is \(B_n=U(\zeta_{2^{n+2}})\), where \(U\) is the unramified field of degree 1 or 2 coming from the odd labels. Choose a normal integral basis generator \(u\) of \(U/\mathbf Q_2\), for example 1 or a primitive cube root of unity. The residue group has odd order and the local field has no dyadic torsion on \(E\). Thus completion is the formal group on the maximal ideal in parameter \(-x/y\), and the formal logarithm \(\ell\) is injective there. Its coefficients \(l_j\) satisfy \(j l_j\in\mathbf Z_2\) by the invariant differential. In particular \(\ell\) takes \(2\mathcal O\) into \(2\mathcal O\) at each level. Over \(U\) it maps \(2\mathcal O_U\) bijectively to \(2\mathcal O_U\), since \(l_2=0\) for our model and all nonlinear terms strictly raise the filtration there.
+
+For the prior local construction see \href{https://arxiv.org/pdf/2611.32770\#page=7}{Adachi, arXiv:2611.32770v1, §2.1, (2.1), Propositions 2.10--11}. At \(a_2=0\) its local points have the following form up to the unramified Frobenius shift. We include a direct derivation to track the lattice and signs. We construct \(P_n\) supported at that place, zero at the others, by the exact logarithm \[
+ \ell(P_n)=u\left(\frac23+\sum_{k\ge0}(-1/2)^k
+                  (\zeta_{2^{n+2}}^{4^k}-1)\right).                   \tag{6}
+\] The sum is finite at each layer. The offset \(2/3\) is important. Here are details ensuring the expression comes from points.
+
+In characteristic 2, Frobenius squared is \([-2]\) since \(a_2=0\), hence \([-2](T)\equiv T^4\bmod2\). Let \(\varphi\) on \(\mathcal O_U[[T]]\) fix coefficients and send \(T\) to \((1+T)^4-1\). It reduces to fourth power, since the residue field has at most four elements. For any integral \(g\) with zero constant term, \[
+                   (1+\varphi/2)\ell(g)\in\mathcal O_U[[T]] .
+\] Indeed \(\varphi(g)\equiv[-2](g)\bmod2\), and changing a formal argument by a multiple of 2 changes its logarithm by a multiple of 2, by formal subtraction and \(j l_j\) integral. The coefficients \(l_j\) are fixed by \(\varphi\). Conversely for a zero-constant rational series \(F\) with \((1+\varphi/2)F\) integral, solve \(F=\ell(g)\) one degree at a time. After removing the logarithm of the existing polynomial approximation the first possible error \(aT^j\) contributes \((1+4^j/2)a\) in that degree on applying \(1+\varphi/2\). This is a unit times \(a\), so the correction is integral. Apply this to \(F=u\sum_{k\ge0}(-1/2)^k\varphi^k(T)\), whose transform is \(uT\). The sum converges coefficientwise and on every closed disc of radius less than one. For instance the coefficient of \(T^j\) in \(\varphi^k(T)\) has valuation at least \(2k-v_2(j)\) when present. Evaluate and add the point over \(U\) with logarithm \(2u/3\). This proves (6).
+
+For \(n\ge2\) the first root in (6) has trace zero down one layer, while the lower terms double. The offsets give \(2(2/3)-2=-2/3\). It follows by injectivity that \[
+       {\rm N}_{n,n-1} P_n=-{\rm res}_{n-1,n-2}P_{n-2}.                \tag{7}
+\] The norm from level zero down to \(\mathbf Q_2\) has logarithm \(-2\operatorname{Tr}_{U/\mathbf Q_2} u/3\), primitive in \(2\mathbf Z_2\). The single chosen place contributes the entire semilocal corestriction.
+
+We claim the following equalities of \textbf{integral} lattices. \[
+ L_0=A_0P_0,\qquad L_n=A_n P_n+{\rm res}_{n,n-1}L_{n-1}\quad(n\ge1).   \tag{8}
+\] For \(L_0\), the image of \(P_0\) under the row (5) has unit augmentation by the base calculation and this norm. Thus its translates give a free copy of \(A_0\) split by the row, with the same \(\mathbf Z_2\)-rank as \(L_0\). For the second assertion let \(\sigma\) negate \(\zeta=\zeta_{2^{n+2}}\) over \(B_{n-1}\). The odd projection of any logarithm is \[
+     \frac{\ell(t)-\ell(\sigma t)}{2}\ \in\ \zeta\mathcal O_{B_{n-1}}.
+\] Indeed \(\sigma\) acts trivially modulo 2 on the integer ring generated over \(\mathcal O_U\) by \(\zeta\). The formal subtraction series belongs to \((X-Y)\mathbf Z_2[[X,Y]]\). Hence the formal difference has parameter in \(2\mathcal O_{B_n}\), hence the numerator is divisible by 2. The integral anti-invariants are exactly the displayed lattice by the basis \(1,\zeta\) over the preceding layer. The kernel consists of the old points by injectivity of the logarithm. The projection of (6) is \(u\zeta\), whose translates span the entire lattice integrally. Odd powers of \(\zeta\) span \(\zeta\mathcal O_{B_{n-1}}\) over \(\mathcal O_U\) and both unramified conjugates are available when needed. Induction over places gives (8). This justifies the integral division in the logarithm and avoids a semisimple lattice assumption.
+
+Put \(d_n={\cal B}_n(b_n,P_n)\). Equations (5)--(8) prove \[
+ d_0\in A_0^\times,\quad
+ \pi d_n=-{\cal T}d_{n-2}\quad(n\ge2),\qquad
+ I_n=(d_n)+{\cal T} I_{n-1}\quad(n\ge1).                              \tag{9}
+\] This part uses only the local points and primitive global lattice.
+
+\section{5. Modular paths and their distribution}\label{modular-paths-and-their-distribution}
+
+The genus of \(X_0(27)\) is one, with six cusps, index 36 and no elliptic points. The normalized rational newform is that of \(E\). The Jacobian is isogenous over \(\mathbf Q\) to \(E\), and a minimal-degree isogeny from \(E\) has odd degree, since \(M\) is irreducible and any even-degree kernel contains all of \(M\). Thus the conjugation pair exists integrally. One may also recover it from the computation below. The boundary of \(p(x)\) is \(0-\infty\). All three branches of \(T_2\) have this same boundary. Thus \(h(x)\) is absolute, and the normalized projector acts by identity on absolute homology and preserves integration against \(\omega=2\pi i f(z)\,dz\). For each sign \(\delta\) let \(\Omega_\delta=\int_{b+\delta Cb}\omega\), nonzero. The two coordinates of \(h(x)\) are \(\lambda(x),\lambda(-x)\). For a primitive character \(\rho\bmod m\) of parity \(\delta\) it follows that \[
+ \Omega_\delta\sum_{a\bmod m} \rho(a)\lambda(a/m)
+        =\sum_a\rho(a)\int_\infty^{a/m}\omega
+        =\tau(\rho)L(E,\rho^{-1},1).                                    \tag{10}
+\] The last step follows by Fourier expansion and the Gauss identity with a positive height cutoff, then taking the cusp limit. No factor of two occurs.
+
+For \(\ell\nmid27\), the path Hecke formula gives \(a_\ell\lambda(x)=\lambda(\ell x)+\sum_{j=0}^{\ell-1}\lambda((x+j)/\ell)\). Adding \(q\in J\) to the modulus and forgetting its label multiplies the older distribution by \(a_q-[q]-[q]^{-1}\). The first path and the omitted nonunit numerator account for the two subtractions. This is a unit by the condition on \(q\). Grouping the dyadic lifts gives \[
+                  \pi\theta_n=-{\cal T}\theta_{n-2}\quad(n\ge2)          \tag{11}
+\] because \(a_2=0\). At modulus 4 the augmentation is \(-\lambda(0)\), by the same formula at denominators 1 and 2. The Manin edge \((2,1)\) is \((T_2-3)p(0)\). The Manin functional constructed in §8 takes value \(-1\) on this edge. Thus \(h(0)\), a conjugation invariant, is primitive at 2 and \(\lambda(0)\) is a unit. Consequently \(\theta_0\) is a unit for all the permitted sets \(J\).
+
+Finally Fricke at 27 acts by \(-1\) on absolute homology. The involution is nontrivial with a fixed point on this genus-one curve. Composing with the integral matrix with rows \((A,b),(27a,m)\), \(A m-27ab=1\), transforms \(p(a/m)\) to \(\{b/m,\infty\}\). The projector commutes with Fricke and so \(\lambda(a/m)=\lambda(b/m)\). This gives \(\theta_n=[-1/27]\theta_n^\#\) and likewise for the transferred element. Thus (1) is unchanged under an inverse-action convention.
+
+\section{6. A bounded comparison at primitive dyadic characters}\label{a-bounded-comparison-at-primitive-dyadic-characters}
+
+Let \(a\in H\) be arithmetic Frobenius at 2 in the odd field. The following intermediate assertion uses no integral zeta-element theorem. Write \(R=\mathbf Z_2[[v-1]]\). For \(n\ge2\) put \(p_n=1+v^{2^{n-1}}\), and use the subscript \(n\) for projection from \(\Lambda\). There is \textbf{one} \(\mathcal U\in\Lambda[1/2]\) such that \[
+            \theta_n=a^n \mathcal U_n d_n\pmod{p_n}\quad\text{after inverting 2} . \tag{12}
+\] Only bounded denominators in the Iwasawa algebra matter. The argument also works over a fixed finite extension of the coefficient field, as explained below.
+
+Fix a character \(\psi\) of \(H\), with Dirichlet character \(\chi\) of conductor \(D\mid Q\), and a parity \(\delta\). Write \(\nu\) for a dyadic character with \(v\) of exact order \(2^n\) and \(\nu(c)=\delta\). Let \(\rho=\nu\chi\). Take the local roots in (6) to be the images of the complex roots used for the Gauss sums under one fixed embedding of algebraic numbers into the dyadic algebraic closure. By (10), the Chinese remainder Gauss identity and the omitted-numerator calculation of §5, \[
+ \rho(\theta_n)=
+ \prod_{q\mid Q/D}(a_q-\rho(q)-\rho(q)^{-1})\,
+ \nu(D)\chi(2^{n+2})\tau(\chi)\tau(\nu)
+             \frac{L(E^\chi,\nu^{-1},1)}{\Omega_\delta}.                 \tag{13}
+\] In the product \(\rho(q)\) is evaluated using the primitive character. Indeed \(E\) has good reduction at every \(q\mid D\), so the inertia invariants of the ramified twist there vanish. At 3 the twist is unramified and the additive Euler polynomial remains 1. The identity of the two twisted complex series has no extra bad factor. The Gauss identity is for the coprime primitive conductors \(D,2^{n+2}\), including \(D=1\). The oscillating factor is exactly \(\chi(2^{n+2})=\psi(a)^n\). All other character multipliers in the product and \(\nu(D)\) are evaluations of fixed elements of the dyadic Iwasawa algebra on this parity.
+
+\textbf{Rational input.} Apply \href{https://www.numdam.org/item/AST_2004__295__117_0/}{Kato 2004, Theorem 12.5(1), printed p.~221} to the primitive weight-two rational form of \(E^\chi\), at \(p=2,r=1\). We need the target \(\mathbf H^1(V)=\mathbf H^1(T')\otimes\mathbf Q\) for a fixed lattice \(T'\), as on pp.~220--221, with the Tate shift by 1 before finite projection. In particular this is a tower with a \textbf{bounded denominator}. In §12.2 Kato takes the inverse limit under trace \emph{before} tensoring with \(\mathbf Q\). Thus one power of two clears denominators at all levels. The Tate shift uses compatible roots in the integral tower before finite projection. The usual comparison of the modular realization with the curve, and the functoriality of Bloch--Kato exponentials are used over the rationals. At each fixed \((\delta,\psi)\) choose a nonzero rational Betti input with sign \(\delta\) on untwisted cohomology. In Kato's notation the layer is \(n+2\) and the test character is \(\xi=\nu^{-1}\). By §§6.2 and 6.5 the series for \(f^*,\xi\) uses the conjugate coefficients multiplied by \(\xi(m)\). Here the coefficients are rational. Thus the weight \(\xi(\sigma)\) on \(\sigma(y)\) in 12.5(1) gives the twist by \(\nu^{-1}\). In this weight Kato's period sign is \((-1)^{k-r-1}\nu^{-1}(-1)=\delta\). His \(L_{\{2\}}\) equals the value in (13) for the primitive dyadic character. The input weight makes the power of \(2\pi i\) zero. This part of Kato's theorem is for all finite places, also for CM forms. For these particular twists the CM field \(\mathbf Q(\sqrt{-3})\) is ramified at 3, so it is outside the dyadic cyclotomic tower. See Kato §15.16, p.~265 for 12.5(1)--(2) in this case. Neither 12.4(3) at 2 nor a primitivity assertion is used.
+
+Map the resulting classes to unrestricted global cohomology and restrict to \(K_n\). Transport \(E^\chi\) to \(E\) by an isomorphism defined over the odd field, with Galois conjugates given by multiplication by \(\chi\). This defines \(z^\chi_n\) with natural odd action \(\psi\). Restriction across the fixed odd extension commutes with dyadic corestriction by the cartesian field square, since dyadic and odd cyclotomic fields are disjoint. The map from ordinary direct-image cohomology to the generic group is compatible with the tower trace. Hence for the chosen input \[
+                         z^\chi_n=L_{\delta,\psi,n} z_n^0
+\] for some \(L_{\delta,\psi}\in\Lambda[1/2]\), by §2. Dependencies on the chosen isogeny or on a fixed lattice cost at most a fixed denominator. We only use this equality on the appropriate component.
+
+\textbf{Pairing formula.} Write \(D(z)\) for the coefficient of the dual exponential in the invariant differential dual to the logarithm used in §4. Absorb the fixed cup-product sign into \(D\). Over the semilocal algebra the standard Bloch--Kato adjunction with the Kummer exponential gives \[
+ \langle z,P\rangle_n=\operatorname{Tr}_{K_n\otimes\mathbf Q_2/\mathbf Q_2}
+                         (D(z)\ell(P))
+\] This uses the ordinary trace. See Bloch--Kato, \emph{L-functions and Tamagawa numbers of motives}, Proposition 3.8 and Example 3.11, and \href{https://dominikbullach.github.io/MazurTate.pdf\#page=10}{the pairing formula, Lemma 2.7(a) and proof}. The latter records explicitly the trace and the action on the two arguments. We use the rational adjunction and integral local duality, without its separate global hypotheses. For compatibility with the cup convention see also \href{https://perso.ens-lyon.fr/laurent.berger/articles/article03.pdf\#page=18}{Berger, Proposition II.5}. The dual exponential is defined using cup with \(\log\kappa\) in Kato §9.3, so no choice of finite-layer generator divides this trace. Use the chosen embedding for each term of the following two sums. Substituting the trace and setting \(t=s g^{-1}\) gives exactly \[
+ \rho({\cal B}_n(z,P_n))=
+   \left(\sum_{t\in G_n}\rho^{-1}(t)\,t D(z)\right)
+   \left(\sum_{s\in G_n}\rho(s)\,s\ell(P_n)\right).                     \tag{14}
+\] The second factor equals \(\tau(\nu)u_\psi\), where \(u_\psi=\sum_{\sigma\in H_2}\psi(\sigma)\sigma u\) for the decomposition group \(H_2\subset H\) above 2. Take the embedding at the chosen place. Only its decomposition group contributes, and lower terms of (6) are killed by the primitive character. Both possible resolvents of the normal basis generator are nonzero.
+
+For \(z=z_n^\chi\) the first factor of (14) is a fixed nonzero scalar times \(L(E^\chi,\nu^{-1},1)/\Omega_\delta\). To see this, \(D(z_n^\chi)\) is the image of the twisted dual exponential under the geometric transport, with differential multiplier an algebraic scalar transforming by \(\chi\). Summing over the odd group therefore gives \(|H|\) times this multiplier. The dyadic lifts fix the twisting map, so the remaining sum is precisely the \(\nu^{-1}\)-weighted expression of Kato 12.5(1). Its period in the fixed Betti sign differs from \(\Omega_\delta\) by a fixed algebraic factor. In detail the normalized modular differential pulls to a rational multiple of the chosen Néron differential under the modular identification, by comparison on the rational differential line. The signed Betti lines are rational lines. The real twisting map preserves the sign and scales the differential by an algebraic number. Thus the period ratio is algebraic and independent of \(n,\nu\). This uses no prescribed simultaneous integral basis across twists. All constants are taken in a common finite dyadic extension after the algebraic period comparison. These equalities also hold at zero central values.
+
+Combining (13) and (14), use the involution on \(L_{\delta,\psi}\) in the first slot of \({\cal B}_n\). This gives (12) in the specified sign with a fixed bounded scalar, namely that involuted element times the fixed Euler and \(D\)-label series and the ratio of the nonzero constants. We never divide by an \(L\)-value or by \(d_n\). Assemble the finitely many sign scalars by the rational sign idempotents. Their denominators are bounded independently of \(n\). If the constants were taken in a finite extension, apply a \(\mathbf Q_2\)-linear projection to \(\mathbf Q_2\) fixing 1 coefficientwise. Indeed after assembly (12) holds as a group-ring identity in the primitive quotient by character separation in characteristic zero. Both \(d_n\) and \(\theta_n\) have rational dyadic coefficients. Such a projection preserves bounded denominators and the identity. This proves (12) with \(\mathcal U\in\Lambda[1/2]\).
+
+\section{7. Why a bounded multiplier is a unit here}\label{why-a-bounded-multiplier-is-a-unit-here}
+
+The two sequences \(\theta_n\) and \(a^n \mathcal U_n d_n\) obey the same recursion (11), since \(a^2=1\) and multiplication commutes with transfer after projecting the multiplier. Let \(E_n\) be their difference. By (12) it vanishes on every character of exact \(v\)-order \(2^n\) when \(n\ge2\). For a fixed \(v\)-order \(2^i,\ i\ge2\), its value at level \(i+1\) also vanishes because the transfer in (11) sums the two opposite signs. At all subsequent steps the transfer evaluates as twice the preceding lower value, so by induction all those values are zero. Consequently \(E_n\) for \(n\ge1\) is supported rationally on \(v^2=1\).
+
+Choose \(b\) independent of \(n\) with \(2^b E_n\in A_n\). Such an element killed by \(v^2-1\) is constant on the cosets of \(\langle v^2\rangle\). Its projection from level \(n+2l\) to level \(n\ge1\) is therefore divisible by \(2^{2l}\). On the other hand the two-step projection from (11) gives \((-2)^l2^b E_n\). Separatedness proves \(E_n=0\), also for \(n=0\) by (11) and injectivity of transfer. The bound matters. For instance the sequence \(E_{2k}=(-1/2)^k\sum_{j=0}^{2^{2k}-1}v^j,\ E_{2k+1}=0\) satisfies (11) and vanishes on the required primitive characters, yet \(E_0=1\).
+
+Finally if \(2^b \mathcal U\) is integral with \(b>0\) minimal, its reduction modulo 2 is nonzero. By the even-step recursion in characteristic two, \[
+ \pi d_n=(v-1)^{2^{n-2}}d_{n-2}\quad\text{in }A_{n-1}/2,\quad n\ge2
+\] using any lift of the lower polynomial. For even \(n\) the first nonzero coefficient of \(d_n\bmod 2\) occurs in degree \(s_n=(2^n-1)/3\) of \(v-1\), and its coefficient is a unit of \(\mathbf F_2[c,H]\). This follows inductively from the unit \(d_0\), since \(s_n<2^{n-1}\). If the first nonzero coefficient of \(2^b\mathcal U\bmod2\) occurs in degree \(j\), the product with \(d_n\) has a nonzero coefficient in degree \(j+s_n<2^n\) for all sufficiently large even \(n\). This contradicts \(a^n(2^b \mathcal U_n)d_n=2^b\theta_n\). The unit leading coefficient is essential because the sign ring has zero divisors. Hence \(\mathcal U\in\Lambda\), and \(\mathcal U_0 d_0=\theta_0\) implies \(\mathcal U\) is a unit. The exact conclusion is \[
+                           \theta_n=a^n \mathcal U_n d_n\quad(n\ge0).            \tag{15}
+\]
+
+From (9) all transfers of the \(\theta_i\) generate \(I_n\). Applying transfer to (11) gives \((1+v^{2^{n-1}})\theta_n=-{\cal T}^2\theta_{n-2}\). Induction removes all but the last two columns, proving (1). The proof uses only the rational interpolation input at primitive characters followed by a boundedness and integral argument on the whole tower. In particular it does not assume an integral main conjecture or a common determinant generator.
+
+\section{8. The exact calculation for one odd label}\label{the-exact-calculation-for-one-odd-label}
+
+Take \(J=\{13\}\), with \(h\) the generator of \(H\). This prime is allowed since the point count is 9. For brevity put \[
+   q=1+v,\qquad r=1+v^2,\qquad p=1+v^4,\qquad
+   \beta=(1-c)+2(1-h).
+\] Here \(q\) denotes a polynomial only in this section. The particularly short form of (2) is \[
+                  \boxed{ I_3=(pq,\ qr\beta). }                         \tag{16}
+\]
+
+\textbf{Independent inputs to the calculation.} The local points (6) give the generators \(d_3\) and \({\cal T}d_2\) by (8)--(9) and their recursion. The modular side uses only the integral paths described next. The bridge (12)--(15) proves equality of the ideals without assuming an equivariant main conjecture. No numerical coordinates for a basis of global Galois cohomology are required.
+
+Use the 36 primitive projective bottom rows modulo 27, represented by the lexicographically least element in each unit orbit and sorted in that order. A functional on these rows in positions numbered from 0 through 35 takes values \[
+        f_3=f_{23}=f_{24}=f_{25}=f_{26}=f_{29}=1,\qquad
+        f_8=f_{12}=f_{13}=f_{14}=f_{15}=f_{28}=-1
+\] and zero elsewhere. The two-term relation pairs \((a,b),(b,-a)\), and the three-term relation uses \((a,b),(b,-a-b),(-a-b,a)\). Direct substitution kills all the relations. These present the relative group by the Farey triangulation without elliptic stabilizers. The edge \((2,1)\) has value \(-1\), so \(3f\) on absolute homology is odd on the invariant generator. It and its conjugate give a dual basis over \(\mathbf Z_2\), since a conjugation-fixed functional on the residual permutation pair vanishes on its invariant vector. Thus use \(3f\) as first coordinate. For \(e(x)=f(p(x))\), computed by continued fractions, \[
+          \lambda(x)=3e(x)-e(2x)-e(x/2)-e((x+1)/2).
+\] In particular \(\lambda(0)=1\). The ordered edge from \(a/b\) to \(a'/b'\) has bottom row \(((a'b-ab')b',b)\) for consecutive convergents, correcting the determinant to 1. Summing at modulus 416 gives exactly \(B\) of §1. At modulus 208 the rows are \[
+             \begin{pmatrix}
+             12&-6&-6&12\\ 9&-9&-9&9\\
+             6&-6&-6&6\\ -3&0&0&-3
+             \end{pmatrix}.
+\] Their transfer repeats the four columns. In fact \(\theta_2\) generates \((q)\) in \(A_2\). By (11) it equals \(-q\theta_0\bmod v^2-1\) for any lift of \(\theta_0\), and the error is divisible by \(q(v-1)\). The remaining factor after division by \(q\) is a unit. Thus transfer generates \((pq)\). For \(J=\varnothing\) and \(J=\{13\}\) we also have \(I_1=I_2=(q)\) in their respective rings. Indeed \([-1/27]=v\) at level one, as \(-1/27\equiv5\bmod 8\) and \(-1\) is a square modulo \(13\). Inversion there is trivial. Fricke gives \((1-v)\theta_1=0\), so \(\theta_1\in(q)\). Transfer of the unit \(\theta_0\) supplies \(q\), and transfer of \(\theta_1\) is divisible by \(q\) at level two. All rows of \(B\) vanish at \(v=-1\), so \(B\in qA_3\).
+
+\textbf{The mixed relation.} Pass to \(S=A_3/(p)=\mathcal O[c,h]\), \(\mathcal O=\mathbf Z_2[z]\), \(z^4=-1\) the image of \(v\). This is a group ring over a discrete valuation ring. The kernel on \(qA_3\) is \(pqA_3\) because \(q(z)\ne0\) is regular in \(S\). The four evaluations of \(B/(qr)\) in the fraction field in the order \(++,+-,-+,--\) are \[
+  0,\quad 36z(1-z+z^2),\quad -6z(1-5z+z^2),\quad -18z(1-z+z^2).
+\] The evaluations of \(\beta\) are \(0,4,2,6\). The three defined ratios are units congruent to each other modulo \(2\mathcal O\). Give the missing coordinate the negative sum of those three ratios. Their four signed sums are then all divisible by 4, because subtracting the plain sum changes each nontrivial signed sum by twice the sum of two entries. Inverse Fourier transformation gives a unit of \(S\), by locality and the unit augmentation. Lift it to \(A_3^\times\). Multiplying \(qr\beta\) by this lift and subtracting from \(B\) leaves a multiple of \(pq\). This proves both inclusions in (16) and checks the common integral character lattice.
+
+Projection to \(v=1\) gives exactly \(4 A_0\). The first term alone has quotient of rational dimension 20. The modular column \(B\) alone has quotient of dimension 18, whereas (16) gives 8. Hence each of the two original generators is needed, and Nakayama rules out any single generator. Splitting the mixed column into \(qr(1-c)\) and \(2qr(1-h)\) makes the ideal strictly larger. Indeed after quotient by \(pq\) and cancellation of the regular \(qr\) in \(S\), the extra quotient is \[
+                 (x,2y)/(x+2y)\simeq \mathcal O/2,\qquad
+                 x=1-c,\quad y=1-h .
+\] The numerator has basis \(x,2y,xy\), and \(x^2=2x,\ y^2=2y\). With \(w=2y\), the denominator gives \(x=-w,\ xy=-2w,\ 6w=0\) and no other independent constraint. This changes the index by 16. Yet both ideals agree after every character evaluation, since the nonzero sign values \(4,2,6\) each generate the ideal generated by the corresponding two separated terms. They also agree modulo 2. The first distinction is modulo 4. The orders of the quotients there are \(2^{28}\) and \(2^{26}\) respectively. Indeed for the split column replace the Smith diagonal of \(\beta\) below by \(1,1,2,0\), using the basis \(1,x,y,xy\) and the image spanned by \(x,2y,xy\).
+
+\textbf{Smith computation by hand.} Since \({\rm Ann}_{A_3}(q)=((v-1)rp)\subseteq (p)\), multiplication by \(q\) and the quotient modulo \(q\) give a split sequence of \(\mathbf Z_2\)-modules with \[
+                   X_3\simeq_{\mathbf Z_2} A_0\oplus S/(r\beta).
+\] Multiplication by \(\beta\) on \(\mathbf Z_2[c,h]\) has rank 3, rank 2 modulo 2 and equal absolute cofactors 12 (expand the matrix with diagonal 3 and off-diagonal translations by \(-c,-2h\)). Its local Smith diagonal is \(1,1,4,0\). On \(\mathcal O\), multiplication by \(1+z^2\) has diagonal \(1,1,2,2\) since its square is \(2z^2\) and its reduction has rank two. The tensor product of the diagonals gives (3), including the additional free \(A_0\) summand. No decomposition by idempotents over \(\mathbf Z_2\) is used in this calculation.
+
+The script \texttt{full.py} independently forms all translates, takes minimum-valuation pivots over \(\mathbf Z_2\) and uses odd row multipliers. It computes the minimal number of generators from the length difference between the quotients by \(I_3\) and by the maximal ideal times \(I_3\). Their free ranks agree, and their difference is finite, so this length difference is exact. A second calculation with \texttt{normal.py} starts directly from \(B\), reconstructs the unit modulo \(p\), and compares the mixed and split ideals by elimination modulo \(2^k\) for \(1\le k\le6\). The matrix calculation is a check of the explicit ideal. The identification with the Selmer group uses §§2--7.
+
+\section{9. Growth and the finite group}\label{growth-and-the-finite-group}
+
+This section concerns the Selmer dual for every permitted \(J\). Identifying its torsion with the dual of a Tate--Shafarevich group requires the extra rank argument of §10. Use \(R_0=\mathbf Z_2[\langle c\rangle\times H]\), \(d=2^{1+|J|}\), \(T=v-1\) in this section and write \[
+ \Phi_j=1+v^{2^{j-1}},\quad
+ O_n=\prod_{\substack{1\le j\le n\\ j\ {\rm odd}}}\Phi_j,\qquad
+ V_n=\prod_{\substack{1\le j\le n\\ j\ {\rm even}}}\Phi_j .
+\] Thus \(\Lambda=R_0[[T]]\), \(\omega_n=T O_nV_n=v^{2^n}-1\). Put \(F_n=X_n[2^\infty]\) and \(r_*=\operatorname{rank}_{\mathbf Z_2}X_3\). Define \[
+ e_n=\begin{cases}
+ (2^n-1)/3 & n\text{ even},\\
+ (2^n+13)/3 & n\text{ odd},
+ \end{cases}\qquad n\ge3.
+\] \textbf{Theorem 2 (elementary divisors).} The rank of \(X_n\) is \(r_*\) for \(n\ge3\), and for \(n\ge4\) \[
+          \ell(F_n)-\ell(F_{n-1})=d e_n-r_* .                          \tag{17}
+\] Here length is over \(\mathbf Z_2\). For \(n\ge5\) add 1 to each previous positive Smith exponent and adjoin \(d(e_n-e_{n-1})\) exponents 1. At \(n=4\) add 1 to the old exponents and adjoin enough exponents 1 to reach \(5d-r_*\) in total.
+
+\textbf{Proof.} In the residue field of \(R_0\) the order of \(\theta_3\) in \(T\) is 7. At \(Q=1\) direct evaluation by §8 gives two rows \[
+ (-2,-2,1,1,1,1,-2,-2),\qquad(1,1,-2,-2,-2,-2,1,1).
+\] Their sum modulo 2 represents \(T^7\). Extra labels act by units after forgetting them. The order at level 2 is 1. The transfer in (11) increases each earlier order by \(2^{n-2}\) exactly when the old order is less than \(2^{n-2}\). This proves the formula \(e_n\) for the order in level \(n\). For \(n\ge4\) it is strictly less than \(2^{n-1}\). Consequently on every primitive \(v\)-component the element is nonzero, by reduction in \(\mathbf Z_2[\zeta_{2^n}]/2\). On all older components the two-generator relation (1) has the same rational quotient as one layer below, by (11) and \(\pi{\cal T}=2\). This proves rank stability.
+
+For an integral argument choose polynomial lifts of all \(\theta_j\). By (11), modulo \(\omega_{j-1}\) they equal \(-\Phi_{j-1}\theta_{j-2}\). Induction gives \[
+ \theta_j=O_j U_j\ (j\text{ even}),\qquad
+ \theta_j=V_j W_j\ (j\text{ odd}),\qquad
+ W_j\equiv-W_{j-2}\pmod{T O_{j-1}}\ (j\ge3\text{ odd}).
+\] Indeed the indicated factors divide the error as well. The \(U_j\) are units since their recurrence error is divisible by \(T\). These monic distinguished divisors are regular. Thus \(X_n\) has the two relations \(O_n,V_nW_j\) in \(\Lambda\), for the largest odd \(j\le n\), since \(\omega_n\) is already a multiple of \(O_n\).
+
+At even \(n\ge4\) use \(S=\Lambda/(O_n)=\Lambda/(O_{n-1})\). On this free \(R_0\)-module of rank \(e_n\), the two successive quotients are cokernels of the same multiplier and twice that multiplier, since \(\Phi_n=2+\omega_{n-1}=2\) in \(S\).
+
+At odd \(n\ge5\) instead take \(S=\Lambda/(V_nW_n)\). It is free of rank \(e_n\) over \(R_0\) by Weierstrass preparation at the maximal ideal. The two successive cokernels are those of \(O_{n-1}\) and \(O_{n-1}\Phi_n\) on \(S\), using the congruence for \(W_j\). In the residue field \(W_n\) has order 5. Modulo 2 the square of any coefficient in \(R_0\) equals its augmentation, since every group element squares to 1. Thus \(W_n^2\bmod2\) is \(T^{10}\) times a unit. For \(n\ge7\), \(T O_{n-1}\bmod2\) has order at least 22. Write \(T O_{n-1}=2a+W_n b\). Then \(\Phi_n=2(1+aV_n)\) in \(S\), with unit parenthesis.
+
+For \(n=5\) put \(P=O_4,\ R=\Phi_2,\ V=V_5=R\Phi_4,\ G=W_5\). Since \(TP^2\bmod2=T^{11}\), choose \(L,K\in\Lambda\) with \(TP^2=GL+2K\). Set \(P'=P+VK\). In \(S\) one has \(P\Phi_5=2P'\). We verify that \(P,P'\) have the same Smith data there. Both \(D=\Lambda/(P')\) and \(\Lambda/(P)\) are free of rank 5 over \(R_0\). In \(D\), \(P=-VK\), so \[
+     V=R(2+TPR),\qquad V(1+TR^2K)=2R,\qquad V=2RU
+\] with \(U\) a unit. Substitution in \(2K=TV^2K^2-GL\) and cancellation of 2 in the free lattice gives \[
+                        P(1-TV^2K/2)=RUGL .
+\] Thus \(P\in(P',RG)\) upstairs. In an expression \(P=W P'+W'RG\) the multiplier \(W\) is a unit by reduction at the coefficient maximal ideal, since the three orders are \(5,5,7\). Hence \((P,RG)=(P',RG)\). The cokernels of multiplication by \(RG\) on the two free lattices of rank \(5d\) over \(\mathbf Z_2\) are isomorphic. Multiplying both matrices by 2 preserves equality of their Smith data. Since \(V=2R\) modulo \(P\) and \(V=2RU\) modulo \(P'\), this proves \(S/(P)\simeq S/(P')\) over \(\mathbf Z_2\). This is the required transition.
+
+In each case the new presentation has size \(de_n\) and every nonzero Smith entry at the preceding step in that presentation is multiplied by 2 up to a unit. The zero entries count \(r_*\). This proves (17), gives \(d e_n-r_*\) positive exponents at step \(n\ge4\), and proves the recursion.
+
+\section{10. The ranks and Tate--Shafarevich groups in two explicit towers}\label{the-ranks-and-tateshafarevich-groups-in-two-explicit-towers}
+
+\textbf{Corollary 3.} For \(J=\varnothing\) or \(\{13\}\), the Mordell--Weil rank is zero at level zero, \(d\) at levels one and two, and \(r_*\) thereafter. At every level the \(2\)-primary Tate--Shafarevich group is finite with dual \(F_n\).
+
+\textbf{Proof.} Write positive Smith multiplicities in order of exponents \(1,2,\ldots\). The first levels, by (1), §8 and the same path elimination for \(Q=1\), are \[
+\begin{array}{c|c|cccc}
+ J&r_*& F_3 & F_4 & F_5 & F_6\\ \hline
+ \varnothing &6 &(2)&(2,2)&(20,2,2)&(12,20,2,2)\\
+ \{13\}&8 &(4,2,2)&(4,4,2,2)&(40,4,4,2,2)&(24,40,4,4,2,2)
+\end{array}
+\] Both towers have \(X_0=0\), \(X_1,X_2\) free of rank \(d\) over \(\mathbf Z_2\). We exhibit enough independent points to exhaust these ranks and the higher ranks.
+
+The substitution \(X=4x,\ Y=4(2y+1)\) gives \(Y^2=X^3-432\). On \(Y^2=X^3-432D^3\), the twists with \(D=2,-2,26,-26\) have respective points \[
+  (28,136),\quad(12,72),\quad
+  \left(\frac{13799253628}{2283121},
+               \frac{1620973547848520}{3449795831}\right),\quad
+  (-116,2456).
+\] Substitution verifies them. The gcds of reduction orders at \(23,29,31,37\) are \(1,1,1,3\) respectively, and the last point is not killed by 3. These are good primes with torsion-free formal kernels. The indicated squareclasses give distinct character lines over \(K_1\), using just the first two when \(J=\varnothing\).
+
+Let \(s=\zeta_{32}+\zeta_{32}^{-1}\), \(t=s^2-2\). Then \(t^4-4t^2+2=0\). Put \[
+  x=(72-79t-19t^2+23t^3)/2,\qquad
+  w=(888-1202t-270t^2+359t^3)/2 .
+\] Reduction in the quartic algebra gives \((2+t)w^2=4x^3-27\), so \(P=(x,(sw-1)/2)\) lies on \(E\). The primes \(31,97,191\) split completely in the real octic field and give orders \(36,117,192\). Their gcd is 3, while the division polynomial \(3x(x^3-27)\) is nonzero. Hence \(P\) has infinite order. The element \(v^4=[17]\) sends \(s\) to \(-s\), so \(v^4P=-P\). Irreducibility of \(Z^4+1\) gives four more independent rational directions, disjoint from all the quadratic lines above.
+
+It follows by the Kummer exact sequence that the ranks displayed are also the Mordell--Weil ranks, and that in these two towers the 2-primary Tate--Shafarevich groups are finite with dual \(F_n\). In particular for \(J=\{13\}\) their binary logarithms of orders are \(14,26,78,154\) at \(n=3,4,5,6\). The integral presentation already gives the upper bounds here. No separate implication from a vanishing complex central value to a positive rank was used.
+
+The quadratic lines and the four-dimensional contribution can be separated by field of definition. Over the real cyclotomic tower without odd labels the \(D=2\) line and the real octic point give rank 5 from level three on. Complex conjugation shows that the complementary line has odd parity. For the full field with the additional real label 13, two more independent lines come from \(D=26,-26\). These distinctions require the full group action even if one only wants to interpret a rank.
+
+\section{Sources and scope}\label{sources-and-scope}
+
+These references specify the inputs and related results. We make no claim of priority.
+
+\begin{itemize}
+\tightlist
+\item
+  K. Kato, \href{https://www.numdam.org/item/AST_2004__295__117_0/}{\emph{p-adic Hodge theory and values of zeta functions of modular forms}}, Astérisque 295 (2004), 117--290. The period and tower conventions used here are those of §§4, 9.3, 12.2 and Theorem 12.5(1), with the CM case in §15.16. The argument uses rational interpolation. It needs neither the characteristic-ideal divisibility nor Theorem 14.2(2).
+\item
+  S. Bloch and K. Kato, \emph{L-functions and Tamagawa numbers of motives} (1990), Proposition 3.8 and Example 3.11, for the point condition and the exponential. The normalizations of the trace pairing are specified in §6. For finite duality see, for example, \href{https://www.math.ucla.edu/~hida/205a.1.15f/Lec09s.pdf\#page=45}{Hida, Galois cohomology notes, §§3.2--3.4}.
+\item
+  M. Kurihara and R. Otsuki, \href{https://kurihara.math.keio.ac.jp/ssZ2\%28KuriharaOtsuki\%29.pdf}{\emph{On the growth of Selmer groups of an elliptic curve with supersingular reduction in the \(\mathbf Z_2\)-extension of \(\mathbf Q\)}}, \emph{Pure Appl. Math. Q.} 2 (2006), 199--210, Theorem 0.1 and Remark 0.2(3). They prove a two-column presentation for the real cyclotomic tower under their hypotheses with \(a_2=\pm2\), and discuss the order-eight real contribution at conductor 27. Our calculation has \(a_2=0\), with the full complex conjugation and odd group factors retained integrally.
+\item
+  R. Pollack, \href{https://math.bu.edu/people/rpollack/Papers/Old_papers/thesis_cpt.pdf\#page=58}{computational tables, §§9.1 and 9.5}. These include analytic data for 27A and the discriminant-13 twist. Our integral presentation keeps both labels, and the lower rank bounds in §10 use explicit points.
+\item
+  T. Adachi, \href{https://arxiv.org/abs/2611.32770}{\emph{A 2-adic Kida-type formula for chromatic Selmer groups of elliptic curves and applications to quadratic twists}}, v1, §2.1. The trace relations and generation of local points in the dyadic unramified degrees one and two are prior ingredients. Section 4 gives a direct verification in the coordinates needed here.
+\item
+  D. Bullach and M. H. L. Honnor, \href{https://dominikbullach.github.io/MazurTate.pdf\#page=10}{\emph{On the refined `Birch--Swinnerton-Dyer type' conjectures of Mazur and Tate}}, Lemma 2.7(a), for the local trace convention in §6.
+\end{itemize}
+\paragraph{Verification and disclosure.}
+OpenAI Codex generated the argument, manuscript and accompanying code with additional adversarial reviews by AI agents. The three scripts check finite identities. They do not certify the cohomological argument or the interpolation theorem. This version has no independent human referee report or formal verification.
+
+\end{document}
