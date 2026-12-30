@@ -1,0 +1,12 @@
+Gram images of independent prefixes: 580
+Filtered evaluation groups: 180
+Modulus 4 short rows missing 1: 1
+Modulus 8 short rows missing 1: 9
+Modulus 16 short rows missing 1: 37
+Modulus 32 short rows missing 1: 93
+Modulus 64 short rows missing 1: 163
+Plane order 2 vertices 14 edges 21
+Plane order 3 vertices 26 edges 52
+Plane order 5 vertices 62 edges 186
+Plane order 7 vertices 114 edges 456
+All eight lower-bit assignments checked

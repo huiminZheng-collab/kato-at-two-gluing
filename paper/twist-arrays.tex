@@ -1,0 +1,403 @@
+\documentclass[11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,geometry,xcolor,microtype,fancyhdr,hyperref}
+\geometry{a4paper,margin=26mm,headheight=14pt}
+\definecolor{navy}{HTML}{183E57}
+\hypersetup{colorlinks=true,urlcolor=navy,linkcolor=navy,citecolor=navy,pdfauthor={},pdftitle={Exceptional sets and simultaneous limits for dyadic twist arrays}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy} Exceptional sets for dyadic twist arrays}
+\fancyhead[R]{\small\color{navy} Research note \enspace / \enspace v1}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\F}{\mathbf F_2}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy} Exceptional sets and simultaneous limits\\[3pt] for dyadic twist arrays\par}
+\medskip
+{\small Research note \quad Version 1 \quad 30 December 2026}
+\end{center}
+\begin{abstract}
+Suppose that the residual coefficients of a dyadic multilinear expansion are jointly uniform on each fixed finite set. The higher bits may depend arbitrarily on the residual array. For modulus \(2^k\), we assign each persistent exceptional row to a divisor with at most \(k-2\) prime factors, with bounded multiplicity. In an affine family of binary dimension \(n\) this gives \(O((1+n)^{k-2})\) exceptions. The exponent is sharp. A key step bounds the number of points separated by a binary function space whose pointwise square has bounded relative dimension on every restriction. For squarefree products of primes of positive prime-counting density, the average row discrepancy tends to zero as the two heights grow independently. We specify the arithmetic inputs needed to interpret the results for Selmer presentations. A prescribed untwisted row may still be exceptional.
+\end{abstract}
+
+\section{Statements}
+Let \(\PP\) be an infinite set of primes and \(\DD\) the squarefree positive integers supported on \(\PP\), including 1. Put \(\DD_X=\{D\in\DD:D\le X\}\). Let \(\QQ\subseteq\PP\) be an infinite set and \(\QQ_Q=\{q\in\QQ:q\le Q\}\). All probabilities on a finite nonempty set are uniform. A fixed restriction on \(q\) is part of the choice of \(\QQ\).
+
+Take a free \(\Z_2\)-module \(C\) of finite positive rank. Write \(R=C/2C\), \(b=|R|\), \(G=C/2^kC\), with \(k\ge2\) fixed. For finite nonempty \(T\subset\PP\) take \(u_T\in C\). The two hypotheses on the entries and coefficients are
+\begin{align}
+ a_q^D&=\sum_{S\subseteq\supp D}2^{|S|}u_{S\cup\{q\}}
+                \pmod {2^kC}\qquad(q\nmid D),\tag{T}\label{T}\\
+ (\bar u_{S\cup\{q\}})_{S\subseteq P}
+    &\ \xrightarrow[\ q\in\QQ_Q\setminus P,\ Q\to\infty\ ]{\rm law}\
+           \operatorname{Unif}(R^{2^{|P|}}) \qquad(P\subset\PP\text{ fixed finite}).
+           \tag{R}\label{R}
+\end{align}
+Here \(\supp D\) is the set of prime factors, and a bar denotes reduction modulo 2. There is no rate in \eqref{R}. The model is nonempty. For instance, choose independent uniform residual coefficients for all finite sets. For each \(P\), the vectors for distinct \(q\notin P\) use disjoint indices, so the strong law applies simultaneously to the countably many \(P\).
+
+Let \(\mu_{D,Q}\) be the law on \(G\) for \(q\in\QQ_Q\) with \(q\nmid D\), assigning any probability law to an empty row. Write
+\[
+  \Delta_{D,Q}=\|\mu_{D,Q}-U_G\|_{\TV}
+     =\tfrac12\sum_{z\in G}|\mu_{D,Q}(z)-b^{-k}|,
+ \qquad \mathcal E_\eta=\{D:\liminf_{Q\to\infty}\Delta_{D,Q}\ge\eta\}.
+\]
+
+\begin{theorem}[Short divisors]\label{short}
+For \(\eta>0\), each \(D\in\mathcal E_\eta\) can be assigned a divisor \(s\mid D\) with \(\omega(s)\le k-2\), each divisor used at most \(O_{k,b,\eta}(1)\) times. We allow \(s=1\).
+If the support vectors in a family lie in an affine space of dimension \(n\) over \(\F\), the number of exceptions in it is \(O_{k,b,\eta}((1+n)^{k-2})\). For any finite family the same counting bounds hold along any common subsequential limit of its row laws, with exception defined by limiting discrepancy at least \(\eta\).
+\end{theorem}
+
+Here \(\omega(s)\) is the number of distinct prime factors. Thus outside \(\mathcal E_\eta\), for \(0<\eta<b^{-k}\), there are arbitrarily large cutoffs at which \emph{all} \(b^k\) frequencies exceed \(b^{-k}-\eta\). This gives positive upper densities and infinitely many prime witnesses. It gives no rowwise lower density. The bound for a finite family also controls the limsup of the number of rows above threshold at one cutoff, by passing to a subsequence. Taking the union of these sets over different cutoffs would change the claim.
+
+\begin{theorem}[Heights]\label{height}
+Suppose \(\#\{p\in\PP:p\le x\}\sim \alpha x/\log x\) with \(\alpha>0\).
+For \(k\ge3\), as \(X\to\infty\),
+\[
+ \limsup_{Q\to\infty}\sum_{D\in\DD_X}\Delta_{D,Q}^2
+ \ll_{k,b}\frac{X(1+\log\log X)^{k-3}}{\log X}.
+\]
+For \(k=2\) the bound is \(O_b(1)\). In addition, with \emph{no} restriction on the relative rates of growth,
+\[
+             \lim_{\min(X,Q)\to\infty}
+                  \frac1{|\DD_X|}\sum_{D\in\DD_X}\Delta_{D,Q}=0 .
+                  \tag{1}\label{joint}
+\]
+The first assertion takes the limit in \(Q\) first. Its rate in \(X\) is not asserted in \eqref{joint}.
+\end{theorem}
+
+\begin{theorem}[Common low bit]\label{rect}
+Under the assumptions of Theorem~\ref{height}, condition on \(\bar u_{\{q\}}=x\in R\). For \(z\in G\) above \(x\),
+\[
+ \sup_{|\lambda_D|,|\beta_q|\le1}
+ \left|\E_{D,q}\lambda_D\beta_q
+    \left(\ind_{\{q\nmid D,\ a_q^D=z\}}-b^{-(k-1)}\right)\right|=o(1)
+\]
+as \(\min(X,Q)\to\infty\), with independent choices in \(\DD_X\) and the conditioned set of primes. In a fixed \(s\times t\) table of independent unconditioned row and column choices, a prescribed array with a common reduction in each column has probability tending to \(b^{-t-(k-1)st}\). Incompatible arrays have probability zero. A collision \(q\mid D\) counts as failure.
+\end{theorem}
+
+Theorems~\ref{short}--\ref{rect} concern arrays. Section~\ref{arith} describes a conditional arithmetic interpretation. Section~\ref{limits} gives countermodels delimiting the conclusions.
+
+\section{A hereditary dimension estimate}\label{hered}
+Products of spaces of functions mean linear spans of pointwise products. Restriction to \(F\) is denoted by a subscript \(F\). The next result is independent of primes.
+\begin{theorem}\label{points}
+Let \(W\) be a space of binary functions on a finite set \(E\), containing 1 and separating points. Suppose
+\(\dim W_F^2\le C_0\dim W_F\) for every \(F\subseteq E\).
+Then \(|E|\le c(C_0)\dim W\).
+\end{theorem}
+The restriction hypothesis matters. On the disjoint union of the \(m\)-cube and \(m^2\) additional points take all affine functions on the cube with arbitrary independent values elsewhere. The dimension is \(m^2+m+1\), and squaring adds \(\binom m2\). The number of points is exponential in \(m\).
+
+We first record a form of the minimal-growth argument of Petridis \cite[Prop.~2.1]{P}, related to the small-subspace assertion in Lecouvey \cite[Thm.~4.2]{L}. The deletion step allows a different auxiliary space after each restriction.
+\begin{lemma}\label{peel}
+Let \(V\subseteq\F^E\) contain 1. Give each nonempty \(F\subseteq E\) a nonzero space \(U(F)\subseteq\F^F\) and a number \(a(F)\ge0\), with \(a(\varnothing)=0\). Assume
+\[
+ \dim(V_F U(F))\le K\dim U(F),\quad
+ a(F)-a(F\setminus S)\ge
+ \dim\{u\in U(F):\supp u\subseteq S\}\quad(S\subseteq F).
+\]
+Then \(\dim V_F^t\le K^t a(F)\) for every \(t\ge1\).
+\end{lemma}
+\begin{proof}
+Work on \(F\), omitting its subscript. Minimize \(\lambda=\dim(VZ)/\dim Z\) over nonzero \(Z\subseteq U(F)\). Given any space \(Y\) with ordered basis \(y_i\), put
+\(Z_i=\{z\in Z:y_i z\in\sum_{l<i}y_lZ\}\).
+The successive increments in \(YZ\) are \(\dim Z-\dim Z_i\). Since \(y_i VZ_i\subseteq\sum_{l<i}y_l VZ\),
+\[
+ \dim YVZ\le\sum_i(\dim VZ-\dim VZ_i)
+         \le\lambda\dim YZ .
+\]
+Iteration gives \(\dim V^t Z\le K^t\dim Z\).
+Let \(S=\supp Z\). Choose \(I\subseteq S\) so that restriction identifies \(V_S^t\) with \(\F^I\), by column elimination. For each \(i\in I\), take \(f_i\in V^t\) restricting to the \(i\)-th unit vector on \(I\), and \(z_i\in Z\) nonzero at \(i\). The products \(f_i z_i\) still give those unit vectors. Hence
+\(\dim V_S^t\le K^t\dim Z\).
+Delete \(S\), spending at least \(\dim Z\) of \(a(F)\), and repeat. The sum of the dimensions on the pieces bounds the original dimension. This works in the presence of zero divisors.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{points}]
+Apply Lemma~\ref{peel} with \(U(F)=W_F,\ V=W,\ a(F)=\dim W_F\). This gives
+\(\dim W_F^h\le C_0^h\dim W_F\) for every positive integer \(h\).
+Choose a nonempty \(F\) maximizing \(\rho=|F|/\dim W_F\), and put \(r=\dim W_F,\ m=|F|\).
+Represent its points by the evaluation columns of a basis of \(W_F\). They are distinct and nonzero. Each \(j\)-space contains at most \(\rho j\) columns by maximality. If \(r=1\) then \(m=1\). Assume \(r\ge2\) and put \(l=\lfloor r/2\rfloor\).
+
+Greedy selection gives at least \(\prod_{j=0}^{r-1}(m-\rho j)=\rho^r r!\ge(m/\e)^r\) ordered column bases.
+In coordinates relative to any one basis, at most \(C_0^h r\) columns have weight at most \(h\). Indeed, use the squarefree monomials on their respective supports. Evaluation on those columns, ordered by support size, gives a triangular matrix with unit diagonal. The monomials belong to \(W_F^h\), since the space contains 1.
+
+Order each basis uniformly at random. A column of weight greater than \(h\) lies in the span of the first \(l\) columns with probability at most \(2^{-h}\). At least half the orders therefore have at most
+\(T=2(C_0^h r+2^{-h}m)\) points in that span.
+If \(M\) has the first \(l\) columns, the span is the image of \(MM^{\mathsf t}\), since \(M^{\mathsf t}\) is surjective. The outer products \(xx^{\mathsf t}\) of all point columns span a space of dimension \(\dim W_F^2\) by row--column rank equality. Consequently there are at most \(2^{C_0 r}\) such prefix spaces. Counting the good orders gives
+\[
+ \tfrac12(m/\e)^r\le 2^{C_0 r}T^l m^{r-l},\qquad
+ 2C_0^h/\rho+2^{1-h}\ge (2^{C_0+1}\e)^{-3},
+\]
+using \(l\ge r/3\). First choose \(h\) so the second summand is less than half the right side. This bounds \(\rho\) as required.
+\end{proof}
+
+\section{Short divisors and carries}
+\begin{proof}[Proof of Theorem~\ref{short}]
+Fix any finite family and pass to a subsequence on which all relevant coefficients modulo \(2^k\) have a limiting joint law. This uses only a finite probability simplex. Omitting primes in the union of the supports makes all denominators common at negligible cost. By Fourier inversion, a row with limiting discrepancy at least \(\eta\) has a nontrivial character mean of absolute value at least \(\delta=2\eta/(|G|-1)\). Split the bad rows by a witnessing character. Characters of order two have zero limiting mean by \eqref{R}.
+
+Fix a character of exact order \(2^{d+1}\), \(1\le d\le k-1\), and let \(E\) be its set of witnesses. Identify rows with support vectors \(x\). Write \(x_S=\prod_{i\in S}x_i\), including \(x_\varnothing=1\). Composing \eqref{T} with the surjective additive homomorphism defining the character gives the numerator of its phase
+\[
+               f(x)=\sum_{|S|\le d}2^{|S|}c_S x_S
+                      \pmod {2^{d+1}} .
+\]
+By \eqref{R}, the \(c_S\bmod2\) are independent fair bits under the limiting law. All higher bits may depend on them.
+
+For \(F\subseteq E\) define a finite additive group and a binary space
+\[
+ A_j(F)=\left\{\left.\sum_{|S|\le j}2^{|S|}a_Sx_S\right|_F
+                   \bmod 2^{j+1}:a_S\in\Z\right\},\qquad
+ B_j(F)=\{v\in\F^F:2^jv\in A_j(F)\}.
+\]
+Let \(V\) be spanned by 1 and the coordinate functions. Reduction from \(A_j\) onto \(A_{j-1}\) has kernel \(2^jB_j\). Multiplying representatives by 2 or \(2x_i\) yields
+\[
+ V_F B_{j-1}(F)\subseteq B_j(F),\qquad
+ \log_2|A_j(F)|=\sum_{i=0}^j\dim B_i(F),\qquad
+ |2A_d(F)|=|A_{d-1}(F)|.
+ \tag{2}\label{fil}
+\]
+Here \(x_i^2=x_i\), and the \(B_i(F)\) are nested.
+
+\paragraph{A bound valid on every subset.}
+Suppress \(F\). The image of \(f\) in \(A_d/2A_d\) is uniform, since the map from coefficient parities is onto. Add an independent uniform element of \(2A_d\) to obtain uniform \(g\in A_d\). Then \(f=g+h\), with at most \(|A_{d-1}|\) choices for \(h\). The correction may depend on \(g\).
+
+Project \(B_d\) bijectively to \(r=\dim B_d\) coordinates. Given \(g\bmod 2^d\), its top bits on these coordinates are independent fair bits by the description of the kernel. Choose unit complex numbers \(\lambda_i\) so each rotated phase of \(f\) has real mean at least \(\delta\). For each fixed \(h\in2A_d\), the real part of the sum below has conditional exponential moment at most \(\exp(rt^2/2)\) at \(t>0\), by the elementary bound on \(\cosh\). Sum this bound over the corrections and optimize in \(t\) to get
+\[
+ r\delta\le\E\max_h\Re\sum_{i=1}^r\lambda_i
+       \exp(2\pi\mathrm i(g_i+h_i)/2^{d+1})
+       \le \sqrt{2r\log |A_{d-1}|}.
+\]
+Thus \(\dim B_d\le K\dim B_{d-1}\), with \(K=\max(1,2d\log(2)/\delta^2)\).
+
+\paragraph{Accounting for restrictions.}
+Use Lemma~\ref{peel} with \(U(F)=B_{d-1}(F)\) and \(a(F)=\log_2|A_{d-1}(F)|\). Indeed restriction on \(A_{d-1}\) is onto, and its kernel on removing \(S\) contains \(2^{d-1}\) times the subspace of \(B_{d-1}(F)\) supported on \(S\). We need no surjectivity for the \(B_i\). We obtain
+\(\dim V_F^t\le K^t a(F)\).
+
+Put \(L=2^{\max(0,d-2)}\) and \(W=V^L\). To see \(B_i(F)\subseteq W_F\) for \(i<d\), take a nonnegative coefficient representative \(P(x)=\sum 2^{|S|}a_Sx_S\). Its bit at \(2^i\) equals
+\[
+ [T^{2^i}](1+T)^{P(x)}
+ =[T^{2^i}]\prod_S\left(1+x_S\big((1+T^{2^{|S|}})^{a_S}-1\big)\right)
+ \quad\text{over }\F.
+\]
+A nonempty \(S\) costs at least \(2^{|S|}\ge2|S|\) powers of \(T\). The constant term costs no \(x\)-degree. Hence \(a(F)\le d\dim W_F\), giving
+\(\dim W_F^2\le dK^{2L}\dim W_F\) on every subset. Theorem~\ref{points} now implies
+\[
+                       |E|\ll_{d,\delta}\dim W\le K^L a(E).
+                       \tag{3}\label{endrank}
+\]
+
+\paragraph{Divisors and affine dimension.}
+Each nonzero monomial on \(E\) in \(A_{d-1}\) corresponds to a divisor of at least one member of \(E\) and contributes at most \(d-|S|\) bits. Summing \eqref{endrank} over the bounded set of characters, for every finite subfamily \(\mathcal B\) of exceptional rows we get
+\[
+ |\mathcal B|\le C_{k,b,\eta}
+   |\{s:\omega(s)\le k-2,\ s\mid D\text{ for some }D\in\mathcal B\}|.
+\]
+For persistent exceptions, every common limiting law meets the threshold. Hall's theorem applied with \(\lceil C_{k,b,\eta}\rceil\) copies of each divisor gives the assignment. For a countable family use finite prefixes and diagonal extraction, since each row has finitely many choices.
+
+On an affine \(n\)-flat with parameters \(t_i\), each support coordinate satisfies
+\(2x_j=1-(-1)^{e_j}\prod_{i\in I_j}(1-2t_i)\)
+for some bit \(e_j\) and index set \(I_j\). Substitution in \(2^{|S|}x_S\) preserves the divisibility by 2 to the degree of each resulting squarefree monomial. Thus
+\(a(E)\le\sum_{i<d}(d-i)\binom ni\).
+This proves the asserted exponent.
+\end{proof}
+
+\section{A weighted grid estimate and a square mean}
+
+Fix a character \(\chi\) of order \(2^{j+1}\), \(j\ge1\). Let \(D_0\in\DD\) be fixed. Choose \(j\) finite nonempty sets of primes \(L_i\), of sizes \(M_i\), and set \(H=\prod M_i,\ M=\min M_i\). The sets may overlap. Put weights zero on tuples with repetitions, forbidden primes or primes dividing \(D_0\).
+For any other tuple write \(D=D_0p_1\cdots p_j\).
+By \eqref{T}, the only term involving every varying prime that survives in the character is
+\[
+ \xi_{\{p_1,\ldots,p_j\}}(q)=\chi(2^ju_{\{p_1,\ldots,p_j,q\}}).
+\]
+All other terms give a product of \(j\) phases, the \(i\)-th independent of \(p_i\), by assigning each term to a missing coordinate. Each phase takes values in the \(2^{j+1}\)-th roots of unity. The phases may use the entire top array.
+
+For fixed complex weights \(w_{\mathbf p}\) of squared norm one, in the independent fair sign model one has
+\[
+ \E\max_{H_1,\ldots,H_j}
+   \left|\sum_{\mathbf p} w_{\mathbf p}\xi_{\{p_1,\ldots,p_j\}}
+             \prod_i H_i(\mathbf p_{\ne i})\right|
+               \ll_j \sqrt{H/M}.                                   \tag{4}\label{grid}
+\]
+Indeed there are at most \((2^{j+1})^{\sum H/M_i}\) possible phase products. For each one, grouping by unordered prime set gives squared coefficient sum at most \(j!\) by Cauchy's inequality. The real and imaginary exponential moment bounds give tail at most \(4\exp(-c_j t^2)\) at \(t\). Take a union bound and integrate. The same estimate holds if the index set of allowed terms is reduced.
+
+For fixed lists the expectation of this maximum under actual prime sampling has the same bound in the limit by \eqref{R}, even conditional on the low bit. The maximum is bounded by \(\sqrt H\), so the error for norm-one weights is uniform in those weights. For fixed \(D_0\) we can omit its finitely many prime divisors. Dualizing with the normalized conjugate of the limiting vector of character averages on any convergent subsequence gives a sum of squared moduli \(\ll_j H/M\).
+
+Let \(d=k-1\). On a \(d\)-slot grid freeze the last \(d-j\) entries, applying the estimate on the first \(j\) slots with the frozen primes absorbed into \(D_0\). Sum over the frozen entries and use finite Fourier inversion, with characters of order two treated directly by \eqref{R}. Thus, for lists of sizes \(M_i\) now indexed by \(1\le i\le d\) and any subset of valid tuples,
+\[
+             \limsup_{Q\to\infty}\sum_{\mathbf p}\Delta_{D,Q}^2
+                        \ll_{k,b} \frac{\prod_i M_i}{\min_i M_i}.     \tag{5}\label{gridL}
+\]
+Only finitely many tuples are present before passage to the limit.
+
+\begin{proof}[Proof of the square mean in Theorem~\ref{height}]
+When \(k=2\), characters of order four evaluated on distinct fixed rows are orthogonal in any limiting joint law. In the quotient of their values the empty coefficient cancels, and the nonempty symmetric difference contributes an unbiased sign from \eqref{R}. Bessel's inequality against 1 bounds the sum of squares for each character by one.
+
+Suppose \(d\ge2\). The number of ordered products of \(l\ge1\) primes up to \(Z\ge3\), counting multiplicity of representations, is
+\(O_l(Z(1+\log\log Z)^{l-1}/\log Z)\).
+For products above \(\sqrt Z\), a largest prime is at least \(Z^{1/(2l)}\). Fix the other factors, use the prime counting bound, then sum reciprocals. Smaller products contribute at most \(l!\sqrt Z\). This treats rows with fewer than \(d\) prime factors, including 1 separately.
+
+Write the remaining rows uniquely as \(D_0p_1\cdots p_d\), with the largest \(d\) primes in increasing order. Group \(p_i\) into dyadic intervals \([T_i,2T_i)\) and put \(T=T_1\). Then every factor of \(D_0\) is below \(2T\) and \(D_0\prod T_i\le X\). Use all primes in each interval as its list. Ordering and validity are imposed by zero weights. If the list sizes are \(M_i\), the prime number theorem and \eqref{gridL} bound each box for fixed \(D_0\) by
+\[
+                      O_{k,b}\left(\frac{\log(2T)}{T}\prod_i M_i\right).
+\]
+
+For \(T>(\log X)^{d+3}\), use \(M_i\le T_i\), at most \(X/\prod T_i\) choices of \(D_0\), and \(O_d((\log X)^d)\) choices of scales. This costs \(O_{k,b}(X/\log X)\).
+For the remaining boxes with \(D_0>\sqrt X\), all factors of \(D_0\) are below \(Y=2(\log X)^{d+3}\). Counting the possible ordered products trivially costs at most \(d!2^dX/D_0\) for each \(D_0\). With \(\sigma=1/(2(d+3))\), the sum of reciprocals of these \(D_0\) is at most
+\[
+ X^{-\sigma/2}\prod_{p<Y}(1+p^{-1+\sigma})
+          \le X^{-\sigma/2}\exp(O_d(Y^\sigma))=X^{-\sigma/2+o(1)}.
+\]
+
+Finally fix \(D_0\le\sqrt X,\ T\le(\log X)^{d+3}\). The expanded boxes in the other \(d-1\) slots run over disjoint tuples of product at most \(Z=2^{d-1}X/(D_0T)\), with \(\log Z\gg_d\log X\).
+Use the ordered product bound and \(M_1\ll T/\log(2T)\). The cost is
+\(\ll_{k,b}X(1+\log\log X)^{d-2}/(D_0T\log X)\).
+Sum over \(D_0\) using \(\prod_{p<2T}(1+1/p)\ll\log(2T)\), and the dyadic series \(\sum_T \log(2T)/T\) converges.
+\end{proof}
+
+\section{Letting both heights grow}
+
+\begin{proof}[Proof of Theorem~\ref{rect} and \eqref{joint}]
+Write \(A(X)=|\DD_X|\), \(W(X)=\prod_{p\in\PP,\ p\le X}(1+1/p)\). We first show
+\[
+                  A(X)\asymp_{\PP} XW(X)/\log X.                     \tag{6}\label{count}
+\]
+For the upper bound count \(D\le\sqrt X\) trivially and insert \(2\log D/\log X\) above that threshold. Sum over \(D=mp\) using \(\sum_{p\le X/m}\log p\ll X/m\). For the lower bound take squarefree products \(m\) of allowed primes up to \(X^\theta\), with weights \(1/m\). The weighted average of \(\log m\) is \(\sum_{p\in\PP,\ p\le X^\theta}\log p/(p+1)\ll\theta\log X\). For small fixed \(\theta>0\), at least half the weight has \(m\le X^{1/3}\). Append a prime in \(\PP\cap(X/(2m),X/m]\), with \(\gg_{\PP} X/(m\log X)\) choices. It is uniquely the largest prime. Use \(W(X^\theta)\gg_\theta W(X)\) by the prime reciprocal sum estimate.
+
+In particular \(A(cX)\ll_{c,\PP} A(X)\) for fixed \(c\ge1\). For a fixed finite list \(P\subset\PP\), the probability of any event concerning \(\supp D\cap P\) has limsup at most a constant depending only on \(\PP\) times its probability in the independent model with inclusion chances \(1/(p+1)\). Indeed, for an exact pattern \(S\subseteq P\) use the upper bound just proved at \(X/\prod_{p\in S}p\), excluding \(P\) from the Euler product, then divide by \eqref{count}. This gives a uniform constant times
+\(\prod_{p\in S}1/(p+1)\prod_{p\in P\setminus S}p/(p+1)\).
+Sum over the fixed finite event.
+
+The collision probability \(\Pr(q\mid D)\) tends to zero, also conditional on a fixed low bit. For \(q\le\sqrt X\), \eqref{count} gives \(A(X/q)/A(X)\ll_{\PP}1/q\), and the average of \(1/q\) tends to zero on any growing prime list here. Each row has at most one prime divisor above \(\sqrt X\), and the conditioned list size tends to infinity by \eqref{R}.
+
+\paragraph{A finite collection of replacements.}
+Fix a character of order \(2^{j+1}\), \(j\ge1\), a large integer \(M\), and \(\eps>0\). In each sufficiently large dyadic interval, group the primes in \(\PP\) into disjoint sets of size \(M\), discarding fewer than \(M\). Discarded primes have convergent reciprocal sum. Call a group successful when exactly one of its primes divides \(D\). In the independent model the success probabilities are
+\(\prod_{p\ \mathrm{in\ group}}p/(p+1)\sum_{p\ \mathrm{in\ group}}1/p\).
+Their sum diverges and successes are independent. Choose a finite initial collection with probability less than \(\eps\) of fewer than \(j\) successes. By the pattern bound the actual bad fraction has limsup \(O_{\PP}(\eps)\).
+
+In each good row vary the chosen prime in each of the first \(j\) successful groups. This preserves the chosen groups and partitions good rows, before cutting at \(X\), into disjoint \(M^j\)-point grids. Every grid meeting \([1,X]\) lies in \([1,2^jX]\). Give points beyond \(X\) zero weight. The total size of all complete grids used is at most \(A(2^j X)\).
+
+\paragraph{Uniformity in the exterior factor.}
+Discard \(q\) in the fixed finite collection at cost \(o(1)\). On a grid the row is \(D_0p_1\cdots p_j\). The factor \(D_0\) may be arbitrarily large. If \(q\mid D_0\), give the whole grid zero weight for that \(q\). Otherwise its top sign in \eqref{grid} uses only the fixed collection. All exterior dependence is confined to the lower face functions. Bound the weighted grid average in absolute value by the maximum in \eqref{grid}, before averaging over \(q\). The maximum is nonnegative, so even the zeroed columns obey this inequality. We do not assert residual independence on a prime list from which the factors of \(D_0\) have been removed.
+
+The top signs, conditional on the low bit, approach the independent law by \eqref{R}. The error in normalized expectation is bounded by the total variation error for the fixed collection, uniformly in all grids, exterior factors and weights. By \eqref{grid}, dividing by \(M^j\) and allowing weights of norm at most \(M^{j/2}\), the bound is \(O_j(M^{-1/2})+o_{Q\to\infty}(1)\). Summing complete grids, the limsup of the weighted character average is \(O_{j,\PP}(M^{-1/2}+\eps)\). The choices of \(M,\eps\) are arbitrary.
+
+Every nonconstant character on the low-bit coset is, up to a scalar, the restriction of a character of order at least four. Fourier inversion on the coset gives the rectangle estimate, and the constant term at collision cells contributes at most the collision probability. Take \(\beta_q=1\) and choose row phases to sum absolute discrepancies for each target. Recombine the \(b\) low bits with proportions \(1/b+o(1)\). Renormalizing a row after deleting collisions costs at most its deleted fraction in total variation, including an empty row. This proves \eqref{joint}.
+
+Finally condition on the low bit in each column of a fixed table. Replace its cell indicators one at a time by \(b^{-(k-1)}\). Fixing all other vertices makes the remaining factors a product of a row weight, a column weight, and a bounded constant. The rectangle bound controls each replacement. The prescribed column low bits have probability tending to \(b^{-t}\), proving the formula. The same replacement argument allows an extra bounded weight on the full row tuple and a separate bounded weight on the full column tuple. Indeed, with the other vertices fixed these too become one-variable weights.
+\end{proof}
+
+\paragraph{Weaker hypotheses for simultaneous heights.}
+There is a second proof of the grid step for Theorem~\ref{rect}. For this theorem and \eqref{joint} alone one may replace \eqref{R} by uniformity of \(\bar u_{\{q\}}\) and the following unconditioned cancellations. For each character of order \(2^{j+1}\) and every fixed choice of \(2j\) distinct primes \(p_i^0,p_i^1\in\PP\), require
+\[
+             \E_q\prod_{\omega\in\{0,1\}^j}
+              \xi_{\{p_1^{\omega_1},\ldots,p_j^{\omega_j}\}}(q)\longrightarrow0.
+\]
+Omit the fixed primes when taking this average. To see sufficiency, put the low-bit indicator, the column weight and the factor \(\ind_{q\nmid D_0}\) into the first face weight. Each weight has absolute value at most one. For each \(i=1,\dots,j\), use Cauchy--Schwarz in all variables except \(p_i\) to drop the factors independent of \(p_i\), introducing two copies of that coordinate. The \(2^j\)-th power of the absolute grid average including the average over \(q\) is bounded by
+\[
+ \E_{\mathbf p^0,\mathbf p^1}
+ \left|\E_q\prod_{\omega\in\{0,1\}^j}
+           \xi_{\{p_1^{\omega_1},\ldots,p_j^{\omega_j}\}}(q)\right|.
+\]
+The row weights are independent of \(q\) and drop out at the last step. Coincidences cost at most \(j/M\), and the remaining finitely many terms are \(o(1)\). Conditioning costs a bounded factor since the low-bit event has positive limiting probability. This weaker assumption need not give the short-divisor estimate.
+
+\section{Sharpness and boundaries}\label{limits}
+These are examples in the array model. They impose no claim about which lifts arise from elliptic curves.
+
+\begin{example}[All short rows can fail]\label{shortfail}
+Keep every coefficient parity, processing sets by largest prime \(q\). At this stage process all subsets \(S\) of smaller primes with \(|S|\le k-2\) in increasing order of size. If the entry for \(D=\prod_{p\in S}p\) hits a fixed forbidden value, add \(2v\) to \(u_{S\cup\{q\}}\) for a fixed \(v\notin2C\). The entry changes by \(2^{|S|+1}v\ne0\) modulo \(2^k\), and earlier entries at this stage do not change. Different stages use disjoint coefficient sets. Hence each \(D\) with \(\omega(D)\le k-2\) misses the value once \(q\) exceeds its largest factor. This includes \(D=1\).
+\end{example}
+This produces \(\sum_{i=0}^{k-2}\binom ni\) bad rows on the full cube for any threshold \(\eta<b^{-k}\). It also attains the order of the square mean in Theorem~\ref{height}. Indeed for fixed \(m\ge1\) there are
+\[
+                  \asymp_{\PP,m} X(\log\log X)^{m-1}/\log X
+\]
+rows with \(m\) prime factors. For the lower bound when \(m\ge2\), choose \(m-1\) distinct factors at most \(X^{1/(3(m-1))}\), of product \(r\), and one in \((X/(2r),X/r]\). Partial summation gives the lower bound after dividing by \((m-1)!\), since repeated factors cost lower order by convergence of \(\sum p^{-2}\). The case \(m=1\) follows from the prime count assumption. Thus for fixed \(m\ge k-1\), the exceptional fraction tends to zero when taking the prime limit first.
+
+\paragraph{The scalar case modulo four.}
+For \(C=\Z_2,\ k=2\), fix the common residue \(x\). The high bit is \(Y_D=Y_1+\sum_{p\mid D}\bar u_{\{p,q\}}\) in \(\F\). For two distinct rows the difference is fair on this slice. If a row misses one high bit in upper density, its high bit is constant outside a set of density zero. Every other fixed row then has each high bit with conditional density \(1/2\). This gives at most one exceptional row per low bit for the zero-upper-density question. Conversely one may prescribe the exceptional row \(D_*\) in the model by choosing the high bit of \(u_{\{q\}}\) to cancel \(\sum_{p\mid D_*}\bar u_{\{p,q\}}\) for \(q\nmid D_*\). This leaves all residual data unchanged.
+
+\begin{example}[The order of limits on sparse families]
+Choose the singleton \(u_{\{q\}}\) from a fixed system of lifts of \(R\). For \(|T|\ge2\) set \(u_T=0\) if the second largest element of \(T\) exceeds \(h(\max T)\), where \(h(t)=\log\log(3+t)\). This preserves \eqref{R}, since each fixed test is eventually unchanged. Take \(Q=X\). Among rows with fixed \(m\ge1\) prime factors, the proportion divisible by a prime up to \(h(X)\) tends to zero. For \(m\ge2\) the ordered product bound and the preceding lower bound give
+\(O_m((1+\log\log(3+h(X)))/\log\log X)\), with constants allowed to depend on \(\PP\). For \(m=1\) this is immediate. Take \(\QQ=\PP\), so almost all columns also exceed \(h(X)\). Except for collisions the remaining entries equal their singleton lift. The mean discrepancy is at least \(1-b^{1-k}-o(1)\). Thus the simultaneous assertion for all rows cannot be restricted to a fixed number of factors using the stated inputs.
+\end{example}
+
+\begin{example}[Lower densities]
+Assign successive blocks of primes in \(\QQ\) to the rows, visiting every row infinitely often and taking each new block much longer than all earlier ones combined. By changing only the singleton coefficient by \(2v\) if needed, force the target to be missed on the assigned row in that block. This preserves \eqref{R} and gives lower density zero for that target on every fixed row.
+\end{example}
+
+\begin{example}[The weaker box hypothesis does not control short divisors]
+Take \(C=\Z_2,\ k=3\) and all primes for both sets. Use disjoint finite blocks of primes as the vertex sets of the incidence graphs of projective planes of unbounded prime orders \(l\). A block has \(n=2(l^2+l+1)\) vertices and \((l+1)n/2\) edges, with no four-cycle since two distinct points determine only one line.
+
+Start with independent fair bits \(u_T\), considered as integers. For \(p<r<q\) such that \(\{p,r\}\) is an edge, replace the triple coefficient by
+\[
+       u_{\{p,r,q\}}=
+       \left\lfloor (u_{\{q\}}+2u_{\{p,q\}}+2u_{\{r,q\}})/4\right\rfloor .
+\]
+Each such edge row \(D=pr\) now takes values only in \(\{0,1,2,3\}\) for \(q>r\). This violates the linear bound in that block, and hence the short-divisor assertion. Nevertheless, for fixed distinct labels the two-point tests in Section 5 use untouched pair bits. Each four-point test uses the edges of a four-cycle on the labels, at least one of which has an independent untouched triple bit for all sufficiently large \(q\). Its sign has mean zero even conditional on the lower bits. For each fixed test these products are independent across sufficiently large \(q\), by grouping coefficients by their largest prime. The strong law gives all the required cancellations and low-bit uniformity simultaneously, almost surely. This example satisfies the weaker hypotheses for simultaneous heights and violates \eqref{R}.
+\end{example}
+
+\section{A conditional arithmetic interpretation}\label{arith}
+Consider either \(y^2+y=x^3+x^2+x\) or \(y^2+y=x^3+2\) over \(\mathbf Q\) (Cremona labels \(19\mathrm a3\) and \(243\mathrm b1\)). Start with good primes \(p\equiv1\bmod4\) for which \(\#E(\mathbf F_p)\) is odd. Fix a finite set \(J\) of such primes and remove it to get \(\PP\). The two cubic polynomials \(4x^3+4x^2+4x+1\) and \(4x^3+9\) obtained by completing the square are irreducible with nonsquare discriminants of classes \(-19\) and \(-3\) respectively. Their splitting groups are \(S_3\). The odd-order condition selects three-cycles, and the quadratic subfields are distinct from \(\mathbf Q(\mathrm i)\). Thus Chebotarev gives \(\alpha=1/6\). For \(\QQ\) one may impose a further fixed abelian Frobenius condition of positive joint density, provided the residual assertion holds on that slice.
+
+Write \(H_J=\prod_{l\in J}\langle h_l\rangle\) with involutions changing the corresponding square roots, and take \(C=\Z_2[H_J]\). The proposed scalar \(\gamma_J\) occurs in a presentation of the zeroth Fitting ideal of the classical dyadic Selmer dual over
+\(\mathbf Q(\mu_{2^{n+2}},\sqrt l:l\in J)\).
+To make the interpretation precise, put \(c,v\) equal to the cyclotomic actions of \(-1,5\), \(\Phi_i=1+v^{2^{i-1}}\), and \(s=v+v^{-1}-2\). The required integral comparison gives, for \(n\ge3\), the form
+\[
+ \left(\Phi_1\prod_{\substack{3\le i\le n\\i\ {\rm odd}}}\Phi_i,\
+ \Phi_1\prod_{\substack{2\le i\le n\\i\ {\rm even}}}\Phi_i
+             \big(s+(1+c)\gamma_J\big)\right)
+\]
+in the integral group ring with inverse action convention. We require a compatible scalar identified at arbitrarily high precision, with deletion of a label given by setting its involution to 1.
+
+The arithmetic application assumes this comparison and the following two further properties.
+For any finite disjoint labels \(P\), expand
+\[
+ \gamma_{J\cup P}=\gamma_J+
+       \sum_{\varnothing\ne S\subseteq P}u_S(J)\prod_{p\in S}(1-h_p).
+\]
+Deletion makes the coefficients independent of the ambient \(P\).
+First assume sign specialization of the scalar describes the quadratic twist, including its increment on adjoining \(q\). Taking the coefficient of \(1-h_q\) before setting \(h_p=-1\) for \(p\mid D\) gives \eqref{T}.
+Second assume the one-prime residual increment over \(J\cup P\) is uniform in \(R[H_P]\) on the fixed prime slice. The products of the \(1+h_p\) are an \(R\)-basis in characteristic two, giving \eqref{R} for the full vector at once.
+
+These arithmetic inputs are not proved here. In particular they require control of the integral global line, the actual local Kummer conditions (including the unramified condition at 19), and twist descent. Kato's rational interpolation \cite[Thm.~12.5(1)]{Kato} by itself supplies no such uniformity. The earlier conductor-27 calculation in the companion repository concerns a different curve. The abstract results apply whenever the specified hypotheses hold. Example~\ref{shortfail} explains why even those hypotheses cannot settle all four increments on the original untwisted curve.
+
+\section{Related work and scope}
+Smith \cite[Props.~4.3--4.4]{S0} and Koymans--Pagano \cite[Prop.~6.6]{KP} use control of random differences uniformly over permitted primitives. Smith \cite[Thm.~5.2]{S1} already bounds a two-height sum of absolute row errors for a prime-pair symbol. See also the twist results of \cite{S2}. Koymans--Smith \cite[Thms.~1.10 and 3.2]{KS} allow arbitrary bounded face weights in trilinear symbol estimates. These arithmetic estimates have quantitative content absent from our simultaneous limit. Our use of finitely many groups of comparable primes passes from fixed tests to arbitrary exterior products with no uniform arithmetic error. The table argument is the usual counting lemma applied to colors, as in \cite[Lemma~2.8]{CS}.
+
+For pointwise products see Randriambololona \cite[Thm.~2.35]{R}, where stabilization depends on the configuration. The product inequality of Mirandola--Z\'emor \cite[Thm.~3.3]{MZ} gives a short argument for Theorem~\ref{points} when \(C_0<2\). Split the square into blocks of its stabilizer algebra. On each block of restricted dimension \(r_i\) for the original space, the square has dimension at least \(2r_i-1\), hence \(r_i\le1/(2-C_0)\). There are at most \(\dim W^2\) blocks and each has at most \(2^{r_i}\) distinct columns. An outer-product argument also appears in \cite[Lemma~13.1]{HX}, bounding the rank of non-unit columns. The argument in Section~\ref{hered} uses counts of spans on all restrictions and allows any fixed \(C_0\).
+
+Adachi \cite{A1,A2} studies congruences of signed \(2\)-adic \(L\)-functions and growth of chromatic Selmer invariants under twisting. The output considered here is the full scalar increment at fixed dyadic precision, subject to the inputs of Section~\ref{arith}. We make no claim of priority for the individual methods or of a proof of the required arithmetic inputs.
+
+\paragraph{Disclosure.} This note, including its proofs, finite checks and internal review, was prepared using AI systems. No independent human verification, formal verification or peer review is claimed. The finite checks illustrate the auxiliary algebra and do not certify a Selmer comparison or a density theorem.
+
+\begin{thebibliography}{99}\small
+\bibitem{A1} T. Adachi, \emph{Iwasawa invariants of sharp/flat \(2\)-adic \(L\)-functions for quadratic twists of elliptic curves}, \arx{2607.05305}.
+\bibitem{A2} T. Adachi, \emph{A \(2\)-adic Kida-type formula for chromatic Selmer groups of elliptic curves and applications to quadratic twists}, \arx{2611.32770}.
+\bibitem{CS} D. Castro-Silva, \emph{Quasirandomness in additive groups and hypergraphs}, \arx{2107.01463}.
+\bibitem{Kato} K. Kato, \emph{\(p\)-adic Hodge theory and values of zeta functions of modular forms}, \href{https://www.numdam.org/item/AST_2004__295__117_0/}{Ast\'erisque 295 (2004), 117--290}.
+\bibitem{KP} P. Koymans and C. Pagano, \emph{On Stevenhagen's conjecture}, \arx{2201.13424}.
+\bibitem{KS} P. Koymans and A. Smith, \emph{Sums of rational cubes and the \(3\)-Selmer group}, \arx{2405.09311}.
+\bibitem{L} C. Lecouvey, \emph{Pl\"unnecke and Kneser type theorems for dimension estimates}, \arx{1109.0134}.
+\bibitem{MZ} D. Mirandola and G. Z\'emor, \emph{Critical pairs for the Product Singleton Bound}, \arx{1501.06419}.
+\bibitem{P} G. Petridis, \emph{New proofs of Pl\"unnecke-type estimates for product sets in groups}, \arx{1101.3507}.
+\bibitem{R} H. Randriambololona, \emph{On products and powers of linear codes under componentwise multiplication}, \arx{1312.0022}.
+\bibitem{S0} A. Smith, \emph{\(2^\infty\)-Selmer groups, \(2^\infty\)-class groups, and Goldfeld's conjecture}, \arx{1702.02325}.
+\bibitem{S1} A. Smith, \emph{The distribution of \(\ell^\infty\)-Selmer groups in degree \(\ell\) twist families I}, \arx{2207.05674}.
+\bibitem{S2} A. Smith, \emph{The distribution of \(\ell^\infty\)-Selmer groups in degree \(\ell\) twist families II}, \arx{2207.05143}.
+\bibitem{HX} \emph{Polynomial Freiman--Ruzsa bounds for sums of independent small-doubling sets}, \href{https://hexagonmath.org/2612.10364v1}{Hexagon 2612.10364v1}.
+\end{thebibliography}
+\end{document}
